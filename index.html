@@ -4,289 +4,1147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ur.dreampiemwuah</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-purple: #120a1c;
-            --card-purple: rgba(30, 18, 51, 0.75);
+            --bg-purple: #10081a;
+            --card-bg: rgba(24, 13, 42, 0.78);
+            --surface: rgba(255, 255, 255, 0.045);
+            --surface-strong: rgba(12, 6, 22, 0.42);
             --pink-accent: #ff79c6;
-            --pink-glow: #ff55b6;
-            --text-color: #f8f0fc;
-            --text-muted: #bda8cc;
+            --pink-soft: #ffb3e0;
+            --pink-glow: #ff4fb5;
+            --violet-accent: #bd93f9;
+            --danger-accent: #ff5c7c;
+            --danger-bg: rgba(255, 76, 114, 0.11);
+            --danger-border: rgba(255, 92, 124, 0.32);
+            --mint-accent: #72f1b8;
+            --text-color: #fbf4ff;
+            --text-muted: #c4aed6;
+            --border-subtle: rgba(255, 121, 198, 0.18);
+            --border-bright: rgba(255, 121, 198, 0.55);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Fredoka', sans-serif;
         }
 
         body {
+            font-family: 'Nunito', sans-serif;
             background-color: var(--bg-purple);
-            background-image: url('assets/Background/background.gif');
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(255, 121, 198, 0.18), transparent 42%),
+                radial-gradient(circle at 82% 80%, rgba(189, 147, 249, 0.18), transparent 44%),
+                url('assets/Background/background.gif');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             background-repeat: no-repeat;
             color: var(--text-color);
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 28px 16px 64px;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .tab-btn, .stat-value, .game-name, .trigger-name, .time-value {
+            font-family: 'Fredoka', sans-serif;
         }
 
         .bg-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(18, 10, 28, 0.65);
-            backdrop-filter: blur(3px);
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 15%, rgba(255, 121, 198, 0.14), transparent 55%),
+                radial-gradient(circle at 50% 100%, rgba(120, 62, 204, 0.22), transparent 55%),
+                rgba(14, 7, 24, 0.68);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
             z-index: 1;
+            pointer-events: none;
         }
 
+        /* Floating ambient sparkles */
+        .ambient-glow {
+            position: fixed;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.24;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+
+        .ambient-glow.one {
+            background: var(--pink-glow);
+            top: -90px;
+            left: -80px;
+        }
+
+        .ambient-glow.two {
+            background: var(--violet-accent);
+            bottom: -100px;
+            right: -80px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, 28px) scale(1.12); }
+        }
+
+        /* Main Card */
         .profile-container {
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 550px;
-            background: var(--card-purple);
-            border: 2px solid var(--pink-accent);
-            border-radius: 24px;
-            padding: 30px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 121, 198, 0.2);
+            max-width: 700px;
+            background: linear-gradient(165deg, rgba(35, 20, 60, 0.84) 0%, rgba(20, 11, 36, 0.86) 100%);
+            backdrop-filter: blur(18px) saturate(135%);
+            -webkit-backdrop-filter: blur(18px) saturate(135%);
+            border: 1.5px solid var(--border-bright);
+            border-radius: 28px;
+            padding: 26px 26px 24px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.58),
+                0 0 32px rgba(255, 121, 198, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
             text-align: center;
         }
 
+        /* Tabs Navigation */
         .tabs-nav {
             display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 25px;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 6px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 121, 198, 0.1);
-            overflow-x: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 24px;
+            background: rgba(10, 5, 20, 0.42);
+            padding: 8px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 121, 198, 0.16);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.28);
         }
 
         .tab-btn {
-            background: transparent;
-            border: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
             color: var(--text-muted);
-            padding: 10px 16px;
-            font-size: 1rem;
+            padding: 8px 13px;
+            font-size: 0.9rem;
             font-weight: 600;
+            letter-spacing: 0.01em;
             cursor: pointer;
             border-radius: 12px;
-            transition: all 0.25s ease;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
             white-space: nowrap;
-            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .tab-btn:hover {
-            color: var(--pink-accent);
-            background: rgba(255, 121, 198, 0.05);
+            color: var(--text-color);
+            background: rgba(255, 121, 198, 0.12);
+            border-color: rgba(255, 121, 198, 0.28);
+            transform: translateY(-1px);
         }
 
         .tab-btn.active {
-            background: var(--pink-accent);
-            color: var(--bg-purple);
-            box-shadow: 0 0 10px var(--pink-glow);
+            background: linear-gradient(135deg, #ff79c6 0%, #ff55b6 100%);
+            color: #160924;
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 16px rgba(255, 85, 182, 0.45);
+            transform: translateY(-1px);
         }
 
+        /* Tab Content Panels */
         .tab-content {
             display: none;
-            animation: fadeIn 0.4s ease-in-out forwards;
+            animation: fadeSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            min-height: 250px;
         }
 
         .tab-content.active {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Section Headings */
+        .section-header {
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #ffb3e0 55%, #ff79c6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 4px;
+            letter-spacing: 0.01em;
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ABOUT TAB */
+        .pfp-wrapper {
+            position: relative;
+            width: 144px;
+            height: 144px;
+            margin: 6px auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pfp-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff79c6, #bd93f9, #ff55b6, #ffb3e0, #ff79c6);
+            animation: spinRing 7s linear infinite;
+            opacity: 0.9;
+            filter: blur(1px);
+        }
+
+        @keyframes spinRing {
+            to { transform: rotate(360deg); }
         }
 
         .pfp-container {
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+            width: 136px;
+            height: 136px;
             border-radius: 50%;
-            border: 3px solid var(--pink-accent);
-            box-shadow: 0 0 15px var(--pink-glow);
+            border: 3px solid #1d1033;
+            box-shadow: 0 0 24px rgba(255, 85, 182, 0.45);
             overflow: hidden;
-            background: #25163f;
+            background: linear-gradient(135deg, #2b184a, #411f5e);
         }
 
         .pfp-container img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .pfp-container:hover img {
+            transform: scale(1.06);
         }
 
         h1 {
-            font-size: 2.2rem;
-            color: var(--text-color);
-            margin-bottom: 15px;
-            text-shadow: 0 0 8px rgba(255, 121, 198, 0.4);
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 10%, #ffd2ed 65%, #ff79c6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 2px 12px rgba(255, 121, 198, 0.32));
         }
 
-        h2 {
-            font-size: 1.8rem;
-            color: var(--pink-accent);
-            margin-bottom: 15px;
-            text-shadow: 0 0 5px rgba(255, 121, 198, 0.3);
+        /* Location & Local Time Pill */
+        .location-time-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(12, 6, 24, 0.5);
+            border: 1px solid rgba(255, 121, 198, 0.28);
+            border-radius: 999px;
+            padding: 8px 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .loc-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .loc-divider {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--pink-accent);
+            opacity: 0.7;
+        }
+
+        .cz-flag {
+            width: 20px;
+            height: 14px;
+            border-radius: 3px;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+            flex-shrink: 0;
+        }
+
+        .time-value {
+            color: var(--pink-soft);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .tz-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(255, 121, 198, 0.12);
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .bio-card {
+            background: var(--surface-strong);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 20px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 16%;
+            right: 16%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--pink-accent), transparent);
+            opacity: 0.65;
         }
 
         .bio-text {
-            font-size: 1.1rem;
-            line-height: 1.6;
+            font-size: 1.06rem;
+            line-height: 1.72;
             color: var(--text-color);
             word-wrap: break-word;
         }
 
-        .tags-container {
-            font-size: 1.05rem;
-            line-height: 1.7;
-            text-align: justify;
-            background: rgba(0, 0, 0, 0.15);
-            padding: 20px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 121, 198, 0.1);
+        /* KINKS & LIMITS TAG PILLS */
+        .pills-box {
+            background: var(--surface-strong);
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px;
         }
 
+        .pills-box.limits-box {
+            border-color: var(--danger-border);
+            background: linear-gradient(180deg, rgba(42, 12, 26, 0.55), rgba(20, 8, 22, 0.55));
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            background: rgba(255, 121, 198, 0.11);
+            border: 1px solid rgba(255, 121, 198, 0.28);
+            color: #ffe8f6;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        .tag-pill:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 121, 198, 0.22);
+            border-color: var(--pink-accent);
+            box-shadow: 0 4px 14px rgba(255, 121, 198, 0.25);
+        }
+
+        .limit-pill {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: #ffd3dc;
+        }
+
+        .limit-pill:hover {
+            background: rgba(255, 76, 114, 0.22);
+            border-color: var(--danger-accent);
+            box-shadow: 0 4px 14px rgba(255, 76, 114, 0.26);
+        }
+
+        /* GOON CORNER GALLERY */
         .gallery-viewport {
-            max-height: 700px;
+            max-height: 520px;
             overflow-y: auto;
-            padding-right: 8px;
-            border-radius: 12px;
+            padding-right: 6px;
+            border-radius: 14px;
         }
 
-        .gallery-viewport::-webkit-scrollbar, 
-        .tabs-nav::-webkit-scrollbar {
+        .gallery-viewport::-webkit-scrollbar {
             width: 6px;
-            height: 6px;
         }
-        .gallery-viewport::-webkit-scrollbar-thumb,
-        .tabs-nav::-webkit-scrollbar-thumb {
-            background: var(--pink-accent);
+
+        .gallery-viewport::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--pink-accent), var(--violet-accent));
             border-radius: 10px;
         }
-        .gallery-viewport::-webkit-scrollbar-track,
-        .tabs-nav::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.2);
+
+        .gallery-viewport::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
         }
 
         .gallery-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
         }
 
         .gallery-item {
+            position: relative;
             width: 100%;
-            border-radius: 12px;
-            border: 2px solid rgba(255, 121, 198, 0.2);
+            aspect-ratio: 4 / 5;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 121, 198, 0.22);
             overflow: hidden;
-            background: rgba(0, 0, 0, 0.2);
-            transition: border-color 0.3s ease;
+            background: rgba(12, 6, 22, 0.55);
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .gallery-item:hover {
             border-color: var(--pink-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 85, 182, 0.25);
         }
 
         .gallery-item img {
             width: 100%;
+            height: 100%;
             display: block;
-            height: auto;
             object-fit: cover;
+            transition: transform 0.35s ease;
         }
 
-        .discord-card {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 20px;
+        .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        /* GAMES I PLAY TAB */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .game-card {
+            background: var(--surface-strong);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 18px 12px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, var(--game-glow, rgba(255, 121, 198, 0.2)), transparent 68%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--game-accent, var(--pink-accent));
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 18px var(--game-glow, rgba(255, 121, 198, 0.22));
+        }
+
+        .game-card:hover::after {
+            opacity: 1;
+        }
+
+        .game-icon-box {
+            width: 62px;
+            height: 62px;
             border-radius: 16px;
-            border: 1px solid rgba(255, 121, 198, 0.2);
             display: flex;
             align-items: center;
-            gap: 15px;
+            justify-content: center;
+            background: var(--icon-bg, rgba(255, 255, 255, 0.08));
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.25s ease;
+        }
+
+        .game-card:hover .game-icon-box {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .game-icon-box svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .game-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* INTERESTING FACTS TAB */
+        .facts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
             text-align: left;
-            margin-top: 10px;
+        }
+
+        .fact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            background: var(--surface-strong);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 13px 16px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .fact-item:hover {
+            border-color: rgba(255, 121, 198, 0.42);
+            transform: translateX(3px);
+        }
+
+        .fact-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: rgba(255, 121, 198, 0.14);
+            border: 1px solid rgba(255, 121, 198, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+            margin-top: 1px;
+        }
+
+        .fact-body {
+            flex: 1;
+            font-size: 0.97rem;
+            line-height: 1.52;
+            color: var(--text-color);
+        }
+
+        .night-time-badge {
+            margin-top: 8px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            background: rgba(189, 147, 249, 0.13);
+            border: 1px solid rgba(189, 147, 249, 0.34);
+            border-radius: 12px;
+            padding: 7px 12px;
+            font-size: 0.87rem;
+        }
+
+        .night-local-window {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            color: #e4d4ff;
+        }
+
+        .night-tz-note {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .night-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(114, 241, 184, 0.16);
+            color: var(--mint-accent);
+            border: 1px solid rgba(114, 241, 184, 0.38);
+        }
+
+        .night-live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--mint-accent);
+            box-shadow: 0 0 8px var(--mint-accent);
+            animation: pulseDot 1.6s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.75); }
+        }
+
+        .petnames-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .petnames-card {
+            background: var(--surface-strong);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 14px 15px;
+            text-align: left;
+        }
+
+        .petnames-card.dislikes {
+            border-color: var(--danger-border);
+            background: rgba(42, 12, 26, 0.45);
+        }
+
+        .petnames-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--pink-soft);
+        }
+
+        .petnames-card.dislikes .petnames-title {
+            color: #ff8ea5;
+        }
+
+        .mini-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .mini-pill {
+            font-size: 0.83rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 121, 198, 0.13);
+            border: 1px solid rgba(255, 121, 198, 0.28);
+            color: #ffe9f7;
+        }
+
+        .petnames-card.dislikes .mini-pill {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: #ffd5de;
+        }
+
+        /* TOP TRIGGERS TAB */
+        .triggers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .trigger-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--surface-strong);
+            border: 1.5px solid rgba(255, 121, 198, 0.26);
+            aspect-ratio: 3 / 4;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .trigger-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pink-accent);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 121, 198, 0.28);
+        }
+
+        .trigger-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .trigger-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .trigger-fallback {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px;
+            background: radial-gradient(circle at 50% 35%, rgba(255, 121, 198, 0.22), rgba(22, 10, 40, 0.94));
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        .trigger-card.is-missing img {
+            display: none;
+        }
+
+        .trigger-card.is-missing .trigger-fallback {
+            display: flex;
+        }
+
+        .trigger-rank {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(18, 9, 32, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 121, 198, 0.5);
+            color: var(--pink-soft);
+        }
+
+        .trigger-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 28px 12px 13px;
+            background: linear-gradient(180deg, transparent 0%, rgba(14, 7, 26, 0.88) 62%, rgba(14, 7, 26, 0.97) 100%);
+            text-align: center;
+        }
+
+        .trigger-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        /* STATS TAB */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 11px;
+        }
+
+        .stat-card {
+            background: var(--surface-strong);
+            border: 1px solid var(--border-subtle);
+            border-radius: 17px;
+            padding: 16px 15px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 7px;
+            transition: all 0.22s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--pink-accent), var(--violet-accent));
+            opacity: 0.75;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 121, 198, 0.45);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        .stat-value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 10%, #ffb3e0 70%, #ff79c6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.86rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* FAQ TAB */
+        .faq-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .faq-toggle-all {
+            background: rgba(255, 121, 198, 0.12);
+            border: 1px solid rgba(255, 121, 198, 0.3);
+            color: var(--pink-soft);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .faq-toggle-all:hover {
+            background: rgba(255, 121, 198, 0.24);
+            border-color: var(--pink-accent);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            text-align: left;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .faq-list::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .faq-list::-webkit-scrollbar-thumb {
+            background: var(--pink-accent);
+            border-radius: 10px;
+        }
+
+        .faq-list::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .faq-item {
+            flex-shrink: 0;
+            background: var(--surface-strong);
+            border: 1px solid var(--border-subtle);
+            border-radius: 15px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .faq-item.open {
+            border-color: rgba(255, 121, 198, 0.45);
+            background: rgba(34, 18, 58, 0.62);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 13px 16px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .faq-question:hover {
+            color: var(--pink-soft);
+        }
+
+        .faq-chevron {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            color: var(--pink-accent);
+            transition: transform 0.25s ease;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.26s ease;
+        }
+
+        .faq-item.open .faq-answer-wrap {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer {
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .faq-answer-inner {
+            padding: 0 16px 14px;
+            font-size: 0.94rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 121, 198, 0.1);
+            padding-top: 10px;
+        }
+
+        .inline-jump {
+            color: var(--pink-accent);
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font: inherit;
+            padding: 0;
+        }
+
+        .inline-jump:hover {
+            color: var(--pink-soft);
+        }
+
+        /* DISCORD TAB */
+        .discord-card {
+            background: var(--surface-strong);
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 121, 198, 0.26);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+            margin-top: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
 
         .discord-avatar {
-            width: 70px;
-            height: 70px;
+            width: 76px;
+            height: 76px;
             border-radius: 50%;
             position: relative;
             flex-shrink: 0;
+            border: 2.5px solid rgba(255, 121, 198, 0.5);
+            background-color: #2b184a;
         }
 
         .status-indicator {
-            width: 18px;
-            height: 18px;
+            width: 19px;
+            height: 19px;
             border-radius: 50%;
             position: absolute;
-            bottom: 2px;
-            right: 2px;
-            border: 3px solid var(--card-purple);
+            bottom: 0;
+            right: 0;
+            border: 3px solid #1a0f2e;
         }
 
-        .status-online { background-color: #43b581; }
-        .status-idle { background-color: #faa61a; }
-        .status-dnd { background-color: #f04747; }
+        .status-online { background-color: #43b581; box-shadow: 0 0 8px rgba(67, 181, 129, 0.65); }
+        .status-idle { background-color: #faa61a; box-shadow: 0 0 8px rgba(250, 166, 26, 0.65); }
+        .status-dnd { background-color: #f04747; box-shadow: 0 0 8px rgba(240, 71, 71, 0.65); }
         .status-offline { background-color: #747f8d; }
+
+        .discord-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .discord-name-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
 
         .discord-info h3 {
             margin: 0;
             color: var(--text-color);
             font-size: 1.3rem;
-            text-shadow: none;
+            word-break: break-word;
+        }
+
+        .discord-status-badge {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
         }
 
         .discord-info p {
-            margin: 5px 0 0 0;
+            margin: 6px 0 0 0;
             color: var(--text-muted);
             font-size: 0.95rem;
-            line-height: 1.3;
+            line-height: 1.4;
         }
 
+        .copy-handle-btn {
+            background: rgba(255, 121, 198, 0.14);
+            border: 1px solid rgba(255, 121, 198, 0.36);
+            color: var(--pink-soft);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .copy-handle-btn:hover {
+            background: var(--pink-accent);
+            color: #160924;
+            box-shadow: 0 4px 14px rgba(255, 121, 198, 0.38);
+        }
+
+        /* AUDIO CONTROLS */
         .audio-controls {
-            margin-top: 30px;
+            margin-top: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 12px 20px;
+            gap: 14px;
+            background: rgba(10, 5, 20, 0.48);
+            padding: 11px 18px;
             border-radius: 16px;
-            border: 1px solid rgba(255, 121, 198, 0.15);
+            border: 1px solid rgba(255, 121, 198, 0.2);
         }
 
-        .audio-controls span {
+        .audio-play-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #ff79c6, #ff55b6);
+            color: #160924;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(255, 85, 182, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .audio-play-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 18px rgba(255, 85, 182, 0.65);
+        }
+
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 16px;
+            width: 18px;
+            justify-content: center;
+        }
+
+        .eq-bars span {
+            width: 3px;
+            height: 5px;
+            border-radius: 3px;
+            background: var(--pink-accent);
+            transition: height 0.2s ease;
+        }
+
+        .audio-controls.playing .eq-bars span {
+            animation: eqBounce 0.9s ease-in-out infinite alternate;
+        }
+
+        .audio-controls.playing .eq-bars span:nth-child(2) { animation-delay: 0.25s; }
+        .audio-controls.playing .eq-bars span:nth-child(3) { animation-delay: 0.5s; }
+
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 15px; }
+        }
+
+        .audio-label {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         #volume-slider {
             -webkit-appearance: none;
             appearance: none;
             width: 100%;
-            max-width: 180px;
+            max-width: 190px;
             height: 6px;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.14);
             border-radius: 10px;
             outline: none;
-            transition: background 0.3s;
+            cursor: pointer;
         }
 
         #volume-slider::-webkit-slider-thumb {
@@ -297,12 +1155,12 @@
             border-radius: 50%;
             background: var(--pink-accent);
             cursor: pointer;
-            box-shadow: 0 0 8px var(--pink-glow);
+            box-shadow: 0 0 10px var(--pink-glow);
             transition: transform 0.2s ease;
         }
 
         #volume-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
+            transform: scale(1.22);
         }
 
         #volume-slider::-moz-range-thumb {
@@ -311,164 +1169,953 @@
             border-radius: 50%;
             background: var(--pink-accent);
             cursor: pointer;
-            box-shadow: 0 0 8px var(--pink-glow);
+            box-shadow: 0 0 10px var(--pink-glow);
             border: none;
             transition: transform 0.2s ease;
         }
 
-        #volume-slider::-moz-range-thumb:hover {
-            transform: scale(1.2);
+        .volume-pct {
+            min-width: 36px;
+            text-align: right;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.84rem;
+            color: var(--pink-soft);
         }
 
+        /* LIGHTBOX MODAL */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(8, 4, 16, 0.88);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+            animation: fadeSlideIn 0.2s ease forwards;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: min(92vw, 720px);
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lightbox-inner img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 16px;
+            border: 2px solid var(--pink-accent);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.7), 0 0 28px rgba(255, 121, 198, 0.3);
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            color: var(--pink-soft);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 121, 198, 0.5);
+            background: rgba(24, 13, 42, 0.88);
+            color: var(--text-color);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--pink-accent);
+            color: #160924;
+        }
+
+        /* CREATOR CREDIT */
         .creator-credit {
             position: fixed;
-            bottom: 15px;
-            left: 20px;
-            color: var(--text-muted);
-            font-size: 0.85rem;
+            bottom: 14px;
+            left: 18px;
             z-index: 10;
-            opacity: 0.6;
-            transition: all 0.3s ease;
-            cursor: default;
         }
 
-        .creator-credit:hover {
+        .creator-credit a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.84rem;
+            opacity: 0.68;
+            background: rgba(16, 8, 28, 0.65);
+            backdrop-filter: blur(8px);
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 121, 198, 0.16);
+            transition: all 0.25s ease;
+            display: inline-block;
+        }
+
+        .creator-credit a:hover {
             opacity: 1;
-            color: var(--pink-accent);
-            text-shadow: 0 0 8px var(--pink-glow);
+            color: var(--pink-soft);
+            border-color: var(--pink-accent);
+            box-shadow: 0 0 14px rgba(255, 121, 198, 0.3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 620px) {
+            .profile-container {
+                padding: 20px 16px 20px;
+                border-radius: 22px;
+            }
+
+            .tab-btn {
+                padding: 7px 10px;
+                font-size: 0.82rem;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .triggers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .triggers-grid .trigger-card:last-child {
+                grid-column: span 2;
+                aspect-ratio: 16 / 10;
+            }
+
+            .stats-grid,
+            .petnames-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .discord-card {
+                flex-wrap: wrap;
+            }
+
+            .copy-handle-btn {
+                width: 100%;
+            }
+
+            .creator-credit {
+                position: static;
+                margin-top: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-glow, .pfp-wrapper::before, .night-live-dot, .audio-controls.playing .eq-bars span {
+                animation: none !important;
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="bg-overlay"></div>
+    <div class="ambient-glow one"></div>
+    <div class="ambient-glow two"></div>
 
     <audio id="bg-music" loop>
         <source src="https://files.catbox.moe/r881ry.mp3" type="audio/mpeg">
     </audio>
 
     <div class="profile-container">
-        
-        <div class="tabs-nav">
-            <button class="tab-btn active" onclick="switchTab('about')">About</button>
-            <button class="tab-btn" onclick="switchTab('kinks')">Kinks</button>
-            <button class="tab-btn" onclick="switchTab('limits')">Limits</button>
-            <button class="tab-btn" onclick="switchTab('goon')">Goon Corner</button>
-            <button class="tab-btn" onclick="switchTab('discord')">Discord</button>
-        </div>
 
-        <div id="about" class="tab-content active">
-            <div class="pfp-container">
-                <img src="assets/Profile Picture/pfp.jpg" alt="pfp">                
-            </div>
-            <h1>ur.dreampiemwuah</h1>
-            <p class="bio-text">
-                Haiiii, I'm a horny & cringe 18yo Twink from Czechia, if you've found this Profile you are probably as gooned out as I am. So let's pump it together, until our Brains melt completely and we bust all over ourselves &gt;///&lt;
-            </p>
-        </div>
+        <!-- TABS ORDER: About, kinks, limits, goon corner, games i play, interesting facts, top triggers, stats, frequent questions, discord -->
+        <nav class="tabs-nav" aria-label="Profile sections">
+            <button class="tab-btn active" data-tab="about" onclick="switchTab('about')">About</button>
+            <button class="tab-btn" data-tab="kinks" onclick="switchTab('kinks')">Kinks</button>
+            <button class="tab-btn" data-tab="limits" onclick="switchTab('limits')">Limits</button>
+            <button class="tab-btn" data-tab="goon" onclick="switchTab('goon')">Goon Corner</button>
+            <button class="tab-btn" data-tab="games" onclick="switchTab('games')">Games I Play</button>
+            <button class="tab-btn" data-tab="facts" onclick="switchTab('facts')">Interesting Facts</button>
+            <button class="tab-btn" data-tab="triggers" onclick="switchTab('triggers')">Top Triggers</button>
+            <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
+            <button class="tab-btn" data-tab="faq" onclick="switchTab('faq')">Frequent Questions</button>
+            <button class="tab-btn" data-tab="discord" onclick="switchTab('discord')">Discord</button>
+        </nav>
 
-        <div id="kinks" class="tab-content">
-            <h2>Kinks</h2>
-            <div class="tags-container">
-                Cat Ears, Collars, Non-Nude, E-Girls, Lesbians, Ahegao, Slim Body type, Crop Tops & Thongs, Tight Tummy, Perfect Faces, Small Boobs (Not Flat tho~), Pink Pussies, Sloppy Blowjobs, Cumshots, Creampies, Anal (Don't Focus only on it tho!), Teasing, Nice Hair, Blushing, Wet, Sexy Lips, Soft Skin, Hourglass Waist
-            </div>
-        </div>
-
-        <div id="limits" class="tab-content">
-            <h2>Limits</h2>
-            <div class="tags-container" style="border-color: rgba(255, 0, 0, 0.15);">
-                Blood, Scat, Gore, Rape, Mom, Step-Mom, Raceplay, Parents, Piss, Shit, Illegal Stuff, Vore, Pregnancy, Diaper, Fart, Cuck, cbt, Humiliation
-            </div>
-        </div>
-
-        <div id="goon" class="tab-content">
-            <h2>Goon Corner</h2>
-            <div class="gallery-viewport">
-                <div class="gallery-grid">
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC1.jpg" alt="Goon 1"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC2.jpg" alt="Goon 2"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC3.jpg" alt="Goon 3"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC4.jpg" alt="Goon 4"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC5.jpg" alt="Goon 5"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC6.jpg" alt="Goon 6"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC7.jpg" alt="Goon 7"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC8.jpg" alt="Goon 8"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC9.jpg" alt="Goon 9"></div>
-                    <div class="gallery-item"><img src="assets/Goon Corner/GC10.jpg" alt="Goon 10"></div>
+        <!-- 1. ABOUT -->
+        <section id="about" class="tab-content active">
+            <div class="pfp-wrapper">
+                <div class="pfp-container">
+                    <img src="assets/Profile Picture/pfp.jpg" alt="ur.dreampiemwuah profile picture">
                 </div>
             </div>
-        </div>
 
-        <div id="discord" class="tab-content">
-            <h2>Live Status</h2>
-            <div class="discord-card" id="discord-card">
-                Loading status...
+            <h1>ur.dreampiemwuah</h1>
+
+            <div class="location-time-bar" title="Live local time in Czech Republic (Europe/Prague)">
+                <span class="loc-item">
+                    <svg class="cz-flag" viewBox="0 0 30 20" aria-hidden="true">
+                        <rect width="30" height="10" fill="#ffffff"/>
+                        <rect y="10" width="30" height="10" fill="#d7141a"/>
+                        <polygon points="0,0 15,10 0,20" fill="#11457e"/>
+                    </svg>
+                    Czech Republic
+                </span>
+                <span class="loc-divider" aria-hidden="true"></span>
+                <span class="loc-item">
+                    <span id="czech-day-icon" aria-hidden="true">🕒</span>
+                    <span id="czech-local-time" class="time-value">--:--:--</span>
+                    <span id="czech-tz-abbr" class="tz-tag">CET</span>
+                </span>
             </div>
+
+            <div class="bio-card">
+                <p class="bio-text">
+                    Haiiii, I'm a horny &amp; cringe 18yo Twink from Czechia, if you've found this Profile you are probably as gooned out as I am. So let's pump it together, until our Brains melt completely and we bust all over ourselves &gt;///&lt;
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. KINKS -->
+        <section id="kinks" class="tab-content">
+            <div class="section-header">
+                <h2>Kinks</h2>
+                <p class="section-sub">Things that really get me going ~</p>
+            </div>
+            <div class="pills-box">
+                <span class="tag-pill">Cat Ears</span>
+                <span class="tag-pill">Collars</span>
+                <span class="tag-pill">Non-Nude</span>
+                <span class="tag-pill">E-Girls</span>
+                <span class="tag-pill">Lesbians</span>
+                <span class="tag-pill">Ahegao</span>
+                <span class="tag-pill">Slim Body type</span>
+                <span class="tag-pill">Crop Tops &amp; Thongs</span>
+                <span class="tag-pill">Tight Tummy</span>
+                <span class="tag-pill">Perfect Faces</span>
+                <span class="tag-pill">Small Boobs (Not Flat tho~)</span>
+                <span class="tag-pill">Pink Pussies</span>
+                <span class="tag-pill">Sloppy Blowjobs</span>
+                <span class="tag-pill">Cumshots</span>
+                <span class="tag-pill">Creampies</span>
+                <span class="tag-pill">Anal (Don't Focus only on it tho!)</span>
+                <span class="tag-pill">Teasing</span>
+                <span class="tag-pill">Nice Hair</span>
+                <span class="tag-pill">Blushing</span>
+                <span class="tag-pill">Wet</span>
+                <span class="tag-pill">Sexy Lips</span>
+                <span class="tag-pill">Soft Skin</span>
+                <span class="tag-pill">Hourglass Waist</span>
+            </div>
+        </section>
+
+        <!-- 3. LIMITS -->
+        <section id="limits" class="tab-content">
+            <div class="section-header">
+                <h2>Limits</h2>
+                <p class="section-sub">Hard nos — please respect these</p>
+            </div>
+            <div class="pills-box limits-box">
+                <span class="tag-pill limit-pill">Blood</span>
+                <span class="tag-pill limit-pill">Scat</span>
+                <span class="tag-pill limit-pill">Gore</span>
+                <span class="tag-pill limit-pill">Rape</span>
+                <span class="tag-pill limit-pill">Mom</span>
+                <span class="tag-pill limit-pill">Step-Mom</span>
+                <span class="tag-pill limit-pill">Raceplay</span>
+                <span class="tag-pill limit-pill">Parents</span>
+                <span class="tag-pill limit-pill">Piss</span>
+                <span class="tag-pill limit-pill">Shit</span>
+                <span class="tag-pill limit-pill">Illegal Stuff</span>
+                <span class="tag-pill limit-pill">Vore</span>
+                <span class="tag-pill limit-pill">Pregnancy</span>
+                <span class="tag-pill limit-pill">Diaper</span>
+                <span class="tag-pill limit-pill">Fart</span>
+                <span class="tag-pill limit-pill">Cuck</span>
+                <span class="tag-pill limit-pill">cbt</span>
+                <span class="tag-pill limit-pill">Humiliation</span>
+            </div>
+        </section>
+
+        <!-- 4. GOON CORNER -->
+        <section id="goon" class="tab-content">
+            <div class="section-header">
+                <h2>Goon Corner</h2>
+                <p class="section-sub">Click any pic to view full size</p>
+            </div>
+            <div class="gallery-viewport">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC1.jpg', 'Goon Corner #1')"><img src="assets/Goon Corner/GC1.jpg" alt="Goon 1" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC2.jpg', 'Goon Corner #2')"><img src="assets/Goon Corner/GC2.jpg" alt="Goon 2" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC3.jpg', 'Goon Corner #3')"><img src="assets/Goon Corner/GC3.jpg" alt="Goon 3" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC4.jpg', 'Goon Corner #4')"><img src="assets/Goon Corner/GC4.jpg" alt="Goon 4" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC5.jpg', 'Goon Corner #5')"><img src="assets/Goon Corner/GC5.jpg" alt="Goon 5" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC6.jpg', 'Goon Corner #6')"><img src="assets/Goon Corner/GC6.jpg" alt="Goon 6" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC7.jpg', 'Goon Corner #7')"><img src="assets/Goon Corner/GC7.jpg" alt="Goon 7" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC8.jpg', 'Goon Corner #8')"><img src="assets/Goon Corner/GC8.jpg" alt="Goon 8" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC9.jpg', 'Goon Corner #9')"><img src="assets/Goon Corner/GC9.jpg" alt="Goon 9" loading="lazy"></div>
+                    <div class="gallery-item" onclick="openLightbox('assets/Goon Corner/GC10.jpg', 'Goon Corner #10')"><img src="assets/Goon Corner/GC10.jpg" alt="Goon 10" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. GAMES I PLAY -->
+        <section id="games" class="tab-content">
+            <div class="section-header">
+                <h2>Games I Play</h2>
+                <p class="section-sub">What you'll usually catch me playing &lt;3</p>
+            </div>
+            <div class="games-grid">
+                <!-- League of Legends -->
+                <div class="game-card" style="--game-accent: #c89b3c; --game-glow: rgba(200, 155, 60, 0.28); --icon-bg: linear-gradient(145deg, #0a1428, #1c2e4a);">
+                    <div class="game-icon-box">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <circle cx="24" cy="24" r="18" stroke="#c89b3c" stroke-width="2.6" stroke-dasharray="90 14"/>
+                            <path d="M18 11H24V31H34L32 37H16L18 33V11Z" fill="url(#lolGold)"/>
+                            <defs>
+                                <linearGradient id="lolGold" x1="16" y1="11" x2="34" y2="37" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#f0e6d2"/>
+                                    <stop offset="0.5" stop-color="#c89b3c"/>
+                                    <stop offset="1" stop-color="#785a28"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="game-name">League of Legends</span>
+                </div>
+
+                <!-- CS2 -->
+                <div class="game-card" style="--game-accent: #f39c12; --game-glow: rgba(243, 156, 18, 0.28); --icon-bg: linear-gradient(145deg, #1b2838, #e67e22);">
+                    <div class="game-icon-box">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <rect x="4" y="9" width="40" height="30" rx="7" fill="rgba(16, 22, 34, 0.65)" stroke="#ffb84d" stroke-width="2"/>
+                            <text x="24" y="30" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" letter-spacing="0.5">CS2</text>
+                        </svg>
+                    </div>
+                    <span class="game-name">CS2</span>
+                </div>
+
+                <!-- Minecraft -->
+                <div class="game-card" style="--game-accent: #55c955; --game-glow: rgba(85, 201, 85, 0.28); --icon-bg: linear-gradient(145deg, #2d5a27, #1b3818);">
+                    <div class="game-icon-box">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <!-- Dirt & Grass Block -->
+                            <rect x="8" y="8" width="32" height="32" rx="4" fill="#7c5333" stroke="#9be36d" stroke-width="1.5"/>
+                            <path d="M8 12C8 9.79 9.79 8 12 8H36C38.21 8 40 9.79 40 12V20H35V24H30V19H23V24H18V20H13V23H8V12Z" fill="#59b936"/>
+                            <rect x="13" y="28" width="5" height="5" fill="#5e3d23"/>
+                            <rect x="28" y="29" width="6" height="5" fill="#5e3d23"/>
+                            <rect x="21" y="33" width="4" height="4" fill="#946844"/>
+                        </svg>
+                    </div>
+                    <span class="game-name">Minecraft</span>
+                </div>
+
+                <!-- Roblox -->
+                <div class="game-card" style="--game-accent: #a6b4ff; --game-glow: rgba(166, 180, 255, 0.28); --icon-bg: linear-gradient(145deg, #20232a, #3a404d);">
+                    <div class="game-icon-box">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <g transform="rotate(14 24 24)">
+                                <rect x="10" y="10" width="28" height="28" rx="3" fill="#ffffff"/>
+                                <rect x="20" y="20" width="8" height="8" rx="1" fill="#232730"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <span class="game-name">Roblox</span>
+                </div>
+
+                <!-- Rocket League -->
+                <div class="game-card" style="--game-accent: #2ea8ff; --game-glow: rgba(46, 168, 255, 0.3); --icon-bg: linear-gradient(145deg, #003e9c, #0088ff);">
+                    <div class="game-icon-box">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M24 6L39 12V24C39 33 32.5 39.5 24 42C15.5 39.5 9 33 9 24V12L24 6Z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="2.4"/>
+                            <path d="M15 27C18 22 26 19 34 21L31 27H15Z" fill="#ffffff"/>
+                            <circle cx="19" cy="29" r="3" fill="#70d6ff"/>
+                            <circle cx="29" cy="29" r="3" fill="#70d6ff"/>
+                            <path d="M12 24H16" stroke="#ff9f43" stroke-width="2.4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="game-name">Rocket League</span>
+                </div>
+
+                <!-- Valorant -->
+                <div class="game-card" style="--game-accent: #ff4655; --game-glow: rgba(255, 70, 85, 0.32); --icon-bg: linear-gradient(145deg, #360c14, #ff4655);">
+                    <div class="game-icon-box">
+                        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path d="M9 13L22.5 35H16L9 23.5V13Z" fill="#ffffff"/>
+                            <path d="M39 13V23.5L31.5 35H25L39 13Z" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <span class="game-name">Valorant</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INTERESTING FACTS -->
+        <section id="facts" class="tab-content">
+            <div class="section-header">
+                <h2>Interesting Facts</h2>
+                <p class="section-sub">A few little things to know about me :3</p>
+            </div>
+
+            <div class="facts-list">
+                <div class="fact-item">
+                    <div class="fact-icon" aria-hidden="true">🎀</div>
+                    <div class="fact-body">secret femboy (slim body :P)</div>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-icon" aria-hidden="true">💗</div>
+                    <div class="fact-body">i like small boobies, not flat, not big, small. :3</div>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-icon" aria-hidden="true">✨</div>
+                    <div class="fact-body">what i like more than boobies is a nice tummy tho~</div>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-icon" aria-hidden="true">🧸</div>
+                    <div class="fact-body">i own 4 toys: a fleshlight and three buttplugs</div>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-icon" aria-hidden="true">⏳</div>
+                    <div class="fact-body">can last forever w the right person (proffesional edger x3)</div>
+                </div>
+
+                <div class="fact-item">
+                    <div class="fact-icon" aria-hidden="true">🌙</div>
+                    <div class="fact-body">
+                        <div>usually pumping at night!</div>
+                        <div class="night-time-badge">
+                            <span id="universal-night-range" class="night-local-window">Calculating your local time...</span>
+                            <span id="universal-night-note" class="night-tz-note">(22:00 – 03:00 Czech time)</span>
+                            <span id="night-live-badge" class="night-live-pill" style="display: none;">
+                                <span class="night-live-dot"></span> Night hours now!
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="petnames-grid">
+                    <div class="petnames-card">
+                        <div class="petnames-title">💕 Likes to be called</div>
+                        <div class="mini-pills">
+                            <span class="mini-pill">good boy</span>
+                            <span class="mini-pill">babe</span>
+                            <span class="mini-pill">baby</span>
+                            <span class="mini-pill">sweetie</span>
+                            <span class="mini-pill">cutie</span>
+                            <span class="mini-pill">...</span>
+                        </div>
+                    </div>
+                    <div class="petnames-card dislikes">
+                        <div class="petnames-title">🚫 Dislikes to be called</div>
+                        <div class="mini-pills">
+                            <span class="mini-pill">goonslave</span>
+                            <span class="mini-pill">bitch</span>
+                            <span class="mini-pill">slut</span>
+                            <span class="mini-pill">sissy</span>
+                            <span class="mini-pill">slave</span>
+                            <span class="mini-pill">...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TOP TRIGGERS -->
+        <section id="triggers" class="tab-content">
+            <div class="section-header">
+                <h2>Top Triggers</h2>
+                <p class="section-sub">My absolute favorites — click to view full pic</p>
+            </div>
+            <div class="triggers-grid">
+                <div class="trigger-card" onclick="openTriggerLightbox(this, 'Alice Delish')">
+                    <span class="trigger-rank">#1</span>
+                    <img src="assets/triggers/alice_delish.jpg" alt="Alice Delish" onerror="this.parentElement.classList.add('is-missing')">
+                    <div class="trigger-fallback">
+                        <span style="font-size: 1.8rem;">✨</span>
+                        <span>Add image at<br><code>assets/triggers/alice_delish.jpg</code></span>
+                    </div>
+                    <div class="trigger-overlay">
+                        <div class="trigger-name">Alice Delish</div>
+                    </div>
+                </div>
+
+                <div class="trigger-card" onclick="openTriggerLightbox(this, 'Brooke Monk')">
+                    <span class="trigger-rank">#2</span>
+                    <img src="assets/triggers/brooke_monk.jpg" alt="Brooke Monk" onerror="this.parentElement.classList.add('is-missing')">
+                    <div class="trigger-fallback">
+                        <span style="font-size: 1.8rem;">✨</span>
+                        <span>Add image at<br><code>assets/triggers/brooke_monk.jpg</code></span>
+                    </div>
+                    <div class="trigger-overlay">
+                        <div class="trigger-name">Brooke Monk</div>
+                    </div>
+                </div>
+
+                <div class="trigger-card" onclick="openTriggerLightbox(this, 'Miamiaxof')">
+                    <span class="trigger-rank">#3</span>
+                    <img src="assets/triggers/miamiaxof.jpg" alt="Miamiaxof" onerror="this.parentElement.classList.add('is-missing')">
+                    <div class="trigger-fallback">
+                        <span style="font-size: 1.8rem;">✨</span>
+                        <span>Add image at<br><code>assets/triggers/miamiaxof.jpg</code></span>
+                    </div>
+                    <div class="trigger-overlay">
+                        <div class="trigger-name">Miamiaxof</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. STATS -->
+        <section id="stats" class="tab-content">
+            <div class="section-header">
+                <h2>Stats</h2>
+                <p class="section-sub">The official numbers &gt;///&lt;</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">5 hours</div>
+                    <div class="stat-label">Longest uninterrupted goon session</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1,5 hours</div>
+                    <div class="stat-label">Average session length</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">&gt;100</div>
+                    <div class="stat-label">Typical number of videos / clips I go through in a full session</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4 days</div>
+                    <div class="stat-label">Longest gap I've gone without any gooning at all recently</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">3–7</div>
+                    <div class="stat-label">Amount of sessions per week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">38</div>
+                    <div class="stat-label">Times I've started to fall asleep from edging too long at night</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15mins</div>
+                    <div class="stat-label">Average time it takes for me to start leaking pre-cum</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">Amount of perfect goon friends found</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FREQUENT QUESTIONS -->
+        <section id="faq" class="tab-content">
+            <div class="section-header">
+                <h2>Frequent Questions</h2>
+                <p class="section-sub">Click a question to reveal the answer</p>
+            </div>
+
+            <div class="faq-toolbar">
+                <button class="faq-toggle-all" id="faq-toggle-all" onclick="toggleAllFaq()">Expand all</button>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do u send nudes?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Nope, only very rarely and u have to deserve them.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you cam?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Nope. Never did, never will.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you sell anything?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Nah bro, im here for the love of the game.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you trade?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Yes, its my favorite way to edge w others :3.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you feed?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Could, but i usually prefer to trade TwT.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Do you play video games?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Yes... check the <button class="inline-jump" onclick="switchTab('games')">"games i play"</button> tab.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Are you into PMVs?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Um... yes, but im pretty vanilla and feel like they r TOO addicting so im not looking for them often.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Are you into hypno?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">No, not that much.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Are you into censors?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">Still trying to figure this out, its like so random rn. Sometimes its hot, sometimes its just weird.</div></div></div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I dm u?</span>
+                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer-wrap"><div class="faq-answer"><div class="faq-answer-inner">If ur NOT into big boobs, huge asses, milfs and any of the <button class="inline-jump" onclick="switchTab('limits')">mentioned limits</button>, jump straight into <button class="inline-jump" onclick="switchTab('discord')">my dms</button>! &lt;33</div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. DISCORD -->
+        <section id="discord" class="tab-content">
+            <div class="section-header">
+                <h2>Live Status</h2>
+                <p class="section-sub">Real-time Discord presence via Lanyard</p>
+            </div>
+            <div class="discord-card" id="discord-card">
+                <p style="color: var(--text-muted);">Loading status...</p>
+            </div>
+        </section>
+
+        <!-- AUDIO PLAYER BAR -->
+        <div class="audio-controls" id="audio-controls">
+            <button class="audio-play-btn" id="audio-play-btn" aria-label="Play or pause background music" title="Play / Pause">
+                <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                <svg id="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+            <span class="audio-label">Volume</span>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.3" aria-label="Music volume">
+            <span class="volume-pct" id="volume-pct">30%</span>
         </div>
 
-        <div class="audio-controls">
-            <span>Volume</span>
-            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.3">
-        </div>
+    </div>
 
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close image preview">&times;</button>
+        <div class="lightbox-inner" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Preview">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
     </div>
 
     <div class="creator-credit">
-    <a href="https://asukaa.de" target="_blank" rel="noopener noreferrer">Website created and sponsored by Asukaa</a>
+        <a href="https://asukaa.de" target="_blank" rel="noopener noreferrer">Website created and sponsored by Asukaa</a>
     </div>
 
     <script>
+        /* ===================== TABS ===================== */
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(content => {
                 content.classList.remove('active');
             });
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
             });
 
-            document.getElementById(tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.add('active');
+            }
         }
 
+        /* ===================== FAQ ACCORDION ===================== */
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            item.classList.toggle('open');
+            syncFaqToggleLabel();
+        }
+
+        function toggleAllFaq() {
+            const items = Array.from(document.querySelectorAll('.faq-item'));
+            const allOpen = items.every(i => i.classList.contains('open'));
+            items.forEach(i => i.classList.toggle('open', !allOpen));
+            syncFaqToggleLabel();
+        }
+
+        function syncFaqToggleLabel() {
+            const items = Array.from(document.querySelectorAll('.faq-item'));
+            const allOpen = items.every(i => i.classList.contains('open'));
+            const btn = document.getElementById('faq-toggle-all');
+            if (btn) btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+        }
+
+        /* ===================== LIGHTBOX ===================== */
+        function openLightbox(src, caption) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            img.src = src;
+            cap.textContent = caption || '';
+            lb.classList.add('open');
+        }
+
+        function openTriggerLightbox(card, name) {
+            if (card.classList.contains('is-missing')) return;
+            const img = card.querySelector('img');
+            if (img && img.src) {
+                openLightbox(img.getAttribute('src'), name);
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        /* ===================== LIVE CZECH TIME & UNIVERSAL NIGHT TIME ===================== */
+        function getPragueInstant(targetHour, targetMinute = 0) {
+            const now = new Date();
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Europe/Prague',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).formatToParts(now);
+
+            const y = Number(parts.find(p => p.type === 'year').value);
+            const m = Number(parts.find(p => p.type === 'month').value);
+            const d = Number(parts.find(p => p.type === 'day').value);
+
+            let utcMs = Date.UTC(y, m - 1, d, targetHour, targetMinute, 0);
+
+            for (let i = 0; i < 2; i++) {
+                const pragueParts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Europe/Prague',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(new Date(utcMs));
+
+                const py = Number(pragueParts.find(p => p.type === 'year').value);
+                const pm = Number(pragueParts.find(p => p.type === 'month').value);
+                const pd = Number(pragueParts.find(p => p.type === 'day').value);
+                let ph = Number(pragueParts.find(p => p.type === 'hour').value);
+                if (ph === 24) ph = 0;
+                const pmin = Number(pragueParts.find(p => p.type === 'minute').value);
+
+                const actualAsUtc = Date.UTC(py, pm - 1, pd, ph, pmin, 0);
+                const desiredAsUtc = Date.UTC(y, m - 1, d, targetHour, targetMinute, 0);
+                utcMs += (desiredAsUtc - actualAsUtc);
+            }
+
+            return new Date(utcMs);
+        }
+
+        function updateClocks() {
+            const now = new Date();
+
+            // 1. Live Czech Republic time (Europe/Prague)
+            const czechTimeStr = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/Prague',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).format(now);
+
+            const tzParts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/Prague',
+                timeZoneName: 'short'
+            }).formatToParts(now);
+            const tzAbbr = tzParts.find(p => p.type === 'timeZoneName')?.value || 'CET';
+
+            const pragueHour = Number(new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/Prague',
+                hour: '2-digit',
+                hour12: false
+            }).format(now));
+
+            const timeEl = document.getElementById('czech-local-time');
+            const tzEl = document.getElementById('czech-tz-abbr');
+            const iconEl = document.getElementById('czech-day-icon');
+
+            if (timeEl) timeEl.textContent = czechTimeStr;
+            if (tzEl) tzEl.textContent = tzAbbr;
+            if (iconEl) iconEl.textContent = (pragueHour >= 6 && pragueHour < 20) ? '☀️' : '🌙';
+
+            // 2. Universal night time window (22:00 - 03:00 Czech time -> Visitor's local timezone)
+            const startInstant = getPragueInstant(22, 0);
+            const endInstant = new Date(startInstant.getTime() + 5 * 60 * 60 * 1000); // +5 hours = 03:00 Prague
+
+            const localFmt = new Intl.DateTimeFormat(undefined, {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const viewerTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your time';
+
+            const rangeEl = document.getElementById('universal-night-range');
+            const noteEl = document.getElementById('universal-night-note');
+            const liveBadge = document.getElementById('night-live-badge');
+
+            if (rangeEl) {
+                rangeEl.textContent = `${localFmt.format(startInstant)} – ${localFmt.format(endInstant)} (${viewerTz})`;
+            }
+            if (noteEl) {
+                noteEl.textContent = `22:00 – 03:00 ${tzAbbr}`;
+            }
+            if (liveBadge) {
+                const isNightInCzechia = (pragueHour >= 22 || pragueHour < 3);
+                liveBadge.style.display = isNightInCzechia ? 'inline-flex' : 'none';
+            }
+        }
+
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        /* ===================== AUDIO PLAYER ===================== */
         const audio = document.getElementById('bg-music');
         const volumeSlider = document.getElementById('volume-slider');
+        const volumePct = document.getElementById('volume-pct');
+        const playBtn = document.getElementById('audio-play-btn');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const audioControls = document.getElementById('audio-controls');
+
+        audio.volume = Number(volumeSlider.value);
+
+        function syncAudioUI() {
+            const isPlaying = !audio.paused;
+            playIcon.style.display = isPlaying ? 'none' : 'block';
+            pauseIcon.style.display = isPlaying ? 'block' : 'none';
+            audioControls.classList.toggle('playing', isPlaying);
+        }
+
+        function updateSliderVisual() {
+            const pct = Math.round(Number(volumeSlider.value) * 100);
+            volumePct.textContent = `${pct}%`;
+            volumeSlider.style.background = `linear-gradient(90deg, #ff79c6 0%, #ff55b6 ${pct}%, rgba(255,255,255,0.14) ${pct}%)`;
+        }
+
+        updateSliderVisual();
 
         volumeSlider.addEventListener('input', (e) => {
-            audio.volume = e.target.value;
+            audio.volume = Number(e.target.value);
+            updateSliderVisual();
         });
+
+        playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (audio.paused) {
+                audio.volume = Number(volumeSlider.value);
+                audio.play().then(syncAudioUI).catch(err => console.log('Audio playback blocked:', err));
+            } else {
+                audio.pause();
+                syncAudioUI();
+            }
+        });
+
+        audio.addEventListener('play', syncAudioUI);
+        audio.addEventListener('pause', syncAudioUI);
 
         document.body.addEventListener('click', () => {
             if (audio.paused) {
-                audio.volume = volumeSlider.value; // Sync with current slider value
-                audio.play().catch(err => console.log("Audio playback was blocked:", err));
+                audio.volume = Number(volumeSlider.value);
+                audio.play().then(syncAudioUI).catch(err => console.log('Audio playback was blocked:', err));
             }
         }, { once: true });
 
-
+        /* ===================== DISCORD LANYARD STATUS ===================== */
         const discordId = '1524010424457105479';
-        
+
+        const statusLabels = {
+            online: 'Online',
+            idle: 'Idle',
+            dnd: 'Do Not Disturb',
+            offline: 'Offline'
+        };
+
+        function copyDiscordHandle(handle, btn) {
+            navigator.clipboard?.writeText(handle).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = orig; }, 1600);
+            }).catch(() => {});
+        }
+
         async function fetchDiscordStatus() {
             try {
                 const res = await fetch(`https://api.lanyard.rest/v1/users/${discordId}`);
                 const { data } = await res.json();
-                
+
                 const card = document.getElementById('discord-card');
-                const statusColor = data.discord_status; 
+                const statusColor = data.discord_status || 'offline';
                 const username = data.discord_user.username;
-                
+                const displayName = data.discord_user.global_name || username;
+
                 const avatarHash = data.discord_user.avatar;
-                const avatarUrl = avatarHash 
-                    ? `https://cdn.discordapp.com/avatars/${discordId}/${avatarHash}.png?size=128` 
+                const avatarUrl = avatarHash
+                    ? `https://cdn.discordapp.com/avatars/${discordId}/${avatarHash}.png?size=128`
                     : `https://cdn.discordapp.com/embed/avatars/0.png`;
 
-                let activityText = "Offline";
+                let activityText = statusColor === 'offline' ? 'Currently offline' : 'Chilling...';
                 if (data.activities && data.activities.length > 0) {
                     const activity = data.activities.find(a => a.type !== 4) || data.activities[0];
-                    
-                    if (activity.id === "spotify:1") {
-                        activityText = `Listening to <b>${activity.details}</b>`;
+
+                    if (activity.id === 'spotify:1') {
+                        const artist = activity.state ? ` by ${activity.state}` : '';
+                        activityText = `Listening to <b>${activity.details}</b>${artist}`;
                     } else if (activity.type === 4) {
-                        activityText = activity.state || "Chilling...";
+                        activityText = activity.state || 'Chilling...';
                     } else {
                         activityText = `Playing <b>${activity.name}</b>`;
                     }
@@ -479,13 +2126,17 @@
                         <div class="status-indicator status-${statusColor}"></div>
                     </div>
                     <div class="discord-info">
-                        <h3>@${username}</h3>
-                        <p>${activityText}</p>
+                        <div class="discord-name-row">
+                            <h3>@${username}</h3>
+                            <span class="discord-status-badge">${statusLabels[statusColor] || statusColor}</span>
+                        </div>
+                        <p>${displayName !== username ? `<span style="color: var(--pink-soft); font-weight: 700;">${displayName}</span> · ` : ''}${activityText}</p>
                     </div>
+                    <button class="copy-handle-btn" onclick="copyDiscordHandle('${username}', this)">Copy @</button>
                 `;
             } catch (err) {
-                console.error("Lanyard fetch error:", err);
-                document.getElementById('discord-card').innerHTML = "<p>Couldn't load Discord Status :(</p>";
+                console.error('Lanyard fetch error:', err);
+                document.getElementById('discord-card').innerHTML = "<p style='color: var(--text-muted);'>Couldn't load Discord Status :(</p>";
             }
         }
 
